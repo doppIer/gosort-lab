@@ -3,7 +3,12 @@
 
 package main
 
-import "sync"
+import (
+	"fmt"
+	"strconv"
+	"strings"
+	"sync"
+)
 
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
@@ -123,7 +128,22 @@ func ConcurrentSort(nums []int) []int {
 
 // ParseNumbers reads one integer per line from text. Blank lines are
 // skipped. An invalid line returns an error that names its line number. (grade 10)
+//
+// AI (Claude): prompt "How do I split a string by newlines in go"; Claude
+// explained strings.Split + TrimSpace and pointed out the missing
+// strconv.Atoi line.
 func ParseNumbers(text string) ([]int, error) {
-	// TODO
-	return nil, nil
+	nums := []int{}
+	for i, line := range strings.Split(text, "\n") {
+		line = strings.TrimSpace(line)
+		if line == "" {
+			continue
+		}
+		n, err := strconv.Atoi(line)
+		if err != nil {
+			return nil, fmt.Errorf("line %d: invalid integer %q", i+1, line)
+		}
+		nums = append(nums, n)
+	}
+	return nums, nil
 }
