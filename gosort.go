@@ -1,5 +1,5 @@
 // Sukru Bedirhan Hocuk 251ADB011
-// Resources used: Tour of Go (https://go.dev/tour), Go standard library docs (https://pkg.go.dev/std), AI: Claude (Claude Code, Anthropic) - <link to conversation>
+// Resources used: Tour of Go (https://go.dev/tour), Go standard library docs (https://pkg.go.dev/std), AI: Claude (Claude Code, Anthropic) - https://claude.ai/code/cshk_01Cv7FE2unL41ouXbUFeoyJ8Qv9CAd1DbJGfYtGUbhhVpg
 
 package main
 
