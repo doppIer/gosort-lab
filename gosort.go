@@ -3,6 +3,8 @@
 
 package main
 
+import "sync"
+
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
 	StudentName    = "SukruBedirhan"
@@ -88,8 +90,20 @@ func MergeAll(chunks [][]int) []int {
 
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
 // and returns only after all of them have finished.                   (grade 8)
+//
+// AI (Claude): prompts "lets push at the end" (next step) and
+// "explain why wg.Add must come before go"; Claude explained sync.WaitGroup:
+// Add before go, defer Done inside the goroutine, Wait after the loop.
 func SortChunks(chunks [][]int, sortFn func([]int)) {
-	// TODO
+	var wg sync.WaitGroup
+	for _, c := range chunks {
+		wg.Add(1)
+		go func(chunk []int) {
+			defer wg.Done()
+			sortFn(chunk)
+		}(c)
+	}
+	wg.Wait()
 }
 
 // ConcurrentSort returns a new sorted slice with the numbers from nums,
