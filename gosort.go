@@ -75,9 +75,15 @@ func MergeTwo(a, b []int) []int {
 }
 
 // MergeAll merges any number of sorted chunks into one sorted slice.  (grade 7)
+//
+// AI (Claude): prompt "now tutor me for MergeAll"; Claude explained merging
+// the chunks one at a time into a running result with MergeTwo.
 func MergeAll(chunks [][]int) []int {
-	// TODO
-	return nil
+	result := []int{}
+	for _, c := range chunks {
+		result = MergeTwo(result, c)
+	}
+	return result
 }
 
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
