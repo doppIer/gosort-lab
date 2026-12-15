@@ -109,9 +109,16 @@ func SortChunks(chunks [][]int, sortFn func([]int)) {
 // ConcurrentSort returns a new sorted slice with the numbers from nums,
 // using ChunkCount, SplitChunks, SortChunks (with SortChunk) and MergeAll.
 // nums itself must not change.                                        (grade 9)
+//
+// AI (Claude): prompts "lets continue with the next task" and
+// "explain why sub-slices share memory with nums"; Claude explained that
+// sub-slices share the underlying array, so nums is copied before splitting.
 func ConcurrentSort(nums []int) []int {
-	// TODO
-	return nil
+	numsCopy := make([]int, len(nums))
+	copy(numsCopy, nums)
+	chunks := SplitChunks(numsCopy, ChunkCount(len(numsCopy)))
+	SortChunks(chunks, SortChunk)
+	return MergeAll(chunks)
 }
 
 // ParseNumbers reads one integer per line from text. Blank lines are
